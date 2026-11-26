@@ -1,0 +1,8 @@
+{
+  "expected_version": 1,
+  "connections": [
+    ["P-BASE-1", "BK-1"],
+    ["P-BASE-2", "BK-2"],
+    ["P-CUR-1", "BK-3"]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "batch_id": "DEMO-2026-11",
+  "route_categories": ["干线", "支线"],
+  "time_slots": ["早高峰", "晚高峰"],
+  "period_labels": {"baseline": "基期", "current": "本期"},
+  "planned_shifts": [
+    {
+      "segment_id": "P-BASE-1",
+      "period": "baseline",
+      "route_category": 0,
+      "time_slot": 0,
+      "on_time_deadline": "2026-11-26T09:00:00+08:00",
+      "actual_arrival": "2026-11-26T09:10:00+08:00"
+    },
+    {
+      "segment_id": "P-BASE-2",
+      "period": "baseline",
+      "route_category": 1,
+      "time_slot": 1,
+      "on_time_deadline": "2026-11-26T18:00:00+08:00"
+    },
+    {
+      "segment_id": "P-CUR-1",
+      "period": "current",
+      "route_category": 0,
+      "time_slot": 0,
+      "on_time_deadline": "2026-11-26T09:00:00+08:00",
+      "actual_arrival": "2026-11-26T08:58:00+08:00"
+    }
+  ],
+  "backup_segments": [
+    {"segment_id": "BK-1", "actual_arrival": "2026-11-26T08:50:00+08:00"},
+    {"segment_id": "BK-2", "actual_arrival": "2026-11-26T17:40:00+08:00"},
+    {"segment_id": "BK-3"}
+  ]
+}

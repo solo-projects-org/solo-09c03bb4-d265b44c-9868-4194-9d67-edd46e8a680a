@@ -11,6 +11,8 @@ from .core import (
     ScheduleConflictError,
 )
 from .service import calculate
+from .transfer.errors import TransferError, TransferRejectionError, TransferVersionError
+from .transfer.routes import router as transfer_router
 
 app = FastAPI(
     title="公交考核排班结构加权核算服务",
@@ -47,6 +49,20 @@ async def assessment_error_handler(request: Request, exc: AssessmentError) -> JS
     return JSONResponse(status_code=status_code, content=_error_content(exc))
 
 
+@app.exception_handler(TransferError)
+async def transfer_error_handler(request: Request, exc: TransferError) -> JSONResponse:
+    body: dict = {"status": exc.code, "message": exc.message}
+    if exc.details:
+        body["details"] = exc.details
+    if isinstance(exc, TransferRejectionError):
+        body["rejections"] = exc.rejections
+        body["current_version"] = exc.current_version
+        body["result_available"] = False
+    if isinstance(exc, TransferVersionError):
+        body["result_available"] = False
+    return JSONResponse(status_code=exc.http_status, content=body)
+
+
 @app.get("/health")
 @app.get("/healthz")
 async def health() -> dict:
@@ -64,8 +80,14 @@ async def root_info() -> dict:
             "POST /api/v1/assessments",
             "POST /api/v1/evaluate",
             "POST /evaluate",
+            "POST /api/v1/transfer-batches",
+            "PUT /api/v1/transfer-batches/{batch_id}/connections",
+            "GET /api/v1/transfer-batches/{batch_id}",
         ],
     }
+
+
+app.include_router(transfer_router)
 
 
 @app.post("/api/v1/assessments", summary="核算排班结构影响的准点率差极值")

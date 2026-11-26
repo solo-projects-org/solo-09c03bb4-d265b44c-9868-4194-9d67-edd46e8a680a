@@ -9,6 +9,9 @@ services:
       - "8000:8000"
     environment:
       PYTHONUNBUFFERED: "1"
+      TRANSFER_DB_PATH: /data/transfer.db
+    volumes:
+      - transfer-data:/data
     restart: unless-stopped
     healthcheck:
       test:
@@ -20,3 +23,6 @@ services:
       timeout: 3s
       retries: 5
       start_period: 5s
+
+volumes:
+  transfer-data:

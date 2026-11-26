@@ -13,7 +13,8 @@ COPY app ./app
 COPY examples ./examples
 
 RUN useradd --create-home --uid 10001 appuser \
-    && chown -R appuser:appuser /code
+    && mkdir -p /data \
+    && chown -R appuser:appuser /code /data
 USER appuser
 
 EXPOSE 8000

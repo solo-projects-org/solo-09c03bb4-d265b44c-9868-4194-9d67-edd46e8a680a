@@ -1,0 +1,6 @@
+{
+  "expected_version": 1,
+  "connections": [
+    ["P-BASE-1", "GHOST-SEGMENT"]
+  ]
+}
